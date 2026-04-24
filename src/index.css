@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tropical-green-light: #4ade80;
+  --color-tropical-green: #15803d;
+  --color-tropical-green-dark: #14532d;
+  --color-tropical-orange-light: #fb923c;
+  --color-tropical-orange: #ea580c;
+  --color-tropical-orange-dark: #9a3412;
+  --color-tropical-wood-light: #b45309;
+  --color-tropical-wood: #78350f;
+  --color-tropical-wood-dark: #451a03;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer utilities {
+  .glow-tropical {
+    box-shadow: 0 0 15px rgba(21, 128, 61, 0.5);
+  }
+  .glow-orange {
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.5);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #fafaf9; /* warm off-white */
+  color: var(--color-tropical-wood-dark);
+}
