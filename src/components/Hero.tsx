@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <div className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <div className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
       {/* Background Image Placeholder */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -47,17 +47,17 @@ export default function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
           >
             <Link
-              to="/reservations"
+              to="/menu"
               className="group relative inline-flex items-center gap-2 px-8 py-4 bg-tropical-orange hover:bg-tropical-orange-dark text-white rounded-full text-lg font-semibold overflow-hidden transition-all shadow-[0_0_20px_rgba(234,88,12,0.4)] hover:shadow-[0_0_30px_rgba(234,88,12,0.6)] hover:-translate-y-1"
             >
-              <span>Book a Table</span>
+              <span>Order Now</span>
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/menu"
+              to="/reservations"
               className="inline-flex items-center px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white rounded-full text-lg font-semibold transition-all border border-white/20 hover:border-white/40"
             >
-              View Menu
+              Book Table
             </Link>
           </motion.div>
         </motion.div>
