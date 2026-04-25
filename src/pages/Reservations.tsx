@@ -1,43 +1,45 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Calendar, Users, Clock, PartyPopper } from "lucide-react";
+import { Calendar, Users, PartyPopper, CheckCircle2 } from "lucide-react";
 
 export default function Reservations() {
   const [formData, setFormData] = useState({
     date: "",
-    time: "",
-    guests: "2",
-    eventType: "Casual Dining"
+    guests: "4",
+    eventType: "Birthday",
+    time: ""
   });
 
-  const [availabilityStatus, setAvailabilityStatus] = useState<"idle" | "checking" | "available" | "unavailable">("idle");
+  const timeSlots = [
+    { time: "18:00", status: "available" },
+    { time: "18:30", status: "available" },
+    { time: "19:00", status: "booked" },
+    { time: "19:30", status: "available" },
+    { time: "20:00", status: "booked" },
+    { time: "20:30", status: "available" },
+    { time: "21:00", status: "available" },
+    { time: "21:30", status: "booked" },
+    { time: "22:00", status: "available" },
+  ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
-    setAvailabilityStatus("idle"); // Reset status when form changes
   };
 
-  const handleCheckAvailability = (e: React.FormEvent) => {
-    e.preventDefault();
-    setAvailabilityStatus("checking");
-    
-    // Simulate API call for booking logic
-    setTimeout(() => {
-      // Mock logic: weekend evenings are "unavailable" for > 6 guests without prior notice
-      const isWeekend = new Date(formData.date).getDay() === 0 || new Date(formData.date).getDay() === 6;
-      const isEvening = parseInt(formData.time.split(":")[0]) >= 18;
-      
-      if (isWeekend && isEvening && parseInt(formData.guests) > 6) {
-        setAvailabilityStatus("unavailable");
-      } else {
-        setAvailabilityStatus("available");
-      }
-    }, 1500);
+  const handleTimeSelect = (time: string) => {
+    setFormData({ ...formData, time });
+  };
+
+  const handleWhatsAppBooking = () => {
+    const phoneNumber = "923001234567"; // Placeholder for Cafe Hawaii
+    const message = `Hello Cafe Hawaii! I would like to book a table for a ${formData.eventType}.\n\n📅 Date: ${formData.date || "Not selected"}\n🕒 Time: ${formData.time || "Not selected"}\n👥 Guests: ${formData.guests}`;
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
   };
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#fafaf9] pt-28 pb-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center mb-12">
@@ -46,151 +48,141 @@ export default function Reservations() {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-tropical-wood-dark mb-4"
           >
-            Book a <span className="text-tropical-orange">Table</span>
+            Plan Your <span className="text-tropical-orange">Special Day</span>
           </motion.h1>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            Reserve your spot for an unforgettable tropical dining experience. We specialize in birthdays and special events!
+            Reserve your spot for an unforgettable tropical dining experience. Specializing in birthdays and parties!
           </p>
         </div>
 
-        {/* Booking Form Card */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="bg-white rounded-3xl shadow-xl overflow-hidden border border-tropical-orange/20"
-        >
-          <div className="md:flex">
-            {/* Left side Image / Info */}
-            <div className="md:w-2/5 bg-tropical-wood-dark p-10 text-white relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-tropical-orange opacity-20 blur-[80px] rounded-full pointer-events-none" />
+        {/* Booking Interface */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Left Column: Form Details */}
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="lg:col-span-1 bg-white rounded-3xl shadow-sm border border-gray-100 p-8 space-y-6"
+          >
+            <div>
+              <h3 className="text-xl font-bold text-tropical-wood-dark mb-6 flex items-center gap-2">
+                <PartyPopper className="w-5 h-5 text-tropical-orange" />
+                Event Details
+              </h3>
               
-              <div className="relative z-10 space-y-6">
-                <h3 className="text-2xl font-bold text-tropical-green-light">Events & Birthdays</h3>
-                <p className="text-gray-300">
-                  Planning a special day? Let us make it magical. Enjoy custom decor, a complimentary dessert, and an exclusive photo session with our exotic birds.
-                </p>
-              </div>
-
-              <div className="relative z-10 mt-12 space-y-4">
-                <div className="flex items-center space-x-3 text-tropical-orange-light">
-                  <PartyPopper className="w-5 h-5" />
-                  <span className="font-medium">Special Event Packages</span>
+              <div className="space-y-5">
+                {/* Event Type */}
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">Event Type</label>
+                  <select 
+                    name="eventType"
+                    value={formData.eventType}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50 appearance-none bg-white"
+                  >
+                    <option value="Birthday">Birthday Party</option>
+                    <option value="Casual Dining">Casual Dining</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Corporate Event">Corporate Event</option>
+                  </select>
                 </div>
-                <div className="flex items-center space-x-3 text-tropical-orange-light">
-                  <Users className="w-5 h-5" />
-                  <span className="font-medium">Accommodates up to 50 guests</span>
+
+                {/* Date */}
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">Date</label>
+                  <div className="relative">
+                    <input 
+                      type="date" 
+                      name="date"
+                      value={formData.date}
+                      onChange={handleChange}
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50"
+                    />
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  </div>
+                </div>
+
+                {/* Guests */}
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">Number of Guests</label>
+                  <div className="relative">
+                    <input 
+                      type="number" 
+                      name="guests"
+                      min="1"
+                      max="50"
+                      value={formData.guests}
+                      onChange={handleChange}
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50"
+                    />
+                    <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Time Slots & Action */}
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-gray-100 p-8 flex flex-col"
+          >
+            <div className="mb-6 flex justify-between items-end">
+              <h3 className="text-xl font-bold text-tropical-wood-dark">Select Time</h3>
+              <div className="flex gap-4 text-sm">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-tropical-green"></div>
+                  <span className="text-gray-600">Available</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-gray-200"></div>
+                  <span className="text-gray-600">Booked</span>
                 </div>
               </div>
             </div>
 
-            {/* Right side Form */}
-            <div className="md:w-3/5 p-10">
-              <form onSubmit={handleCheckAvailability} className="space-y-6">
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Date */}
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-gray-700">Date</label>
-                    <div className="relative">
-                      <input 
-                        type="date" 
-                        name="date"
-                        required
-                        value={formData.date}
-                        onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50 transition-all"
-                      />
-                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* Time */}
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-gray-700">Time</label>
-                    <div className="relative">
-                      <input 
-                        type="time" 
-                        name="time"
-                        required
-                        value={formData.time}
-                        onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50 transition-all"
-                      />
-                      <Clock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Guests */}
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-gray-700">Number of Guests</label>
-                    <div className="relative">
-                      <input 
-                        type="number" 
-                        name="guests"
-                        min="1"
-                        max="50"
-                        required
-                        value={formData.guests}
-                        onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50 transition-all"
-                      />
-                      <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* Event Type */}
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-gray-700">Event Type</label>
-                    <div className="relative">
-                      <select 
-                        name="eventType"
-                        value={formData.eventType}
-                        onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-tropical-orange/50 transition-all appearance-none"
-                      >
-                        <option value="Casual Dining">Casual Dining</option>
-                        <option value="Birthday">Birthday</option>
-                        <option value="Anniversary">Anniversary</option>
-                        <option value="Corporate Event">Corporate Event</option>
-                      </select>
-                      <PartyPopper className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Status Message */}
-                {availabilityStatus === "checking" && (
-                  <div className="p-4 rounded-xl bg-blue-50 text-blue-700 text-sm animate-pulse flex justify-center items-center">
-                    Checking real-time availability...
-                  </div>
-                )}
-                {availabilityStatus === "available" && (
-                  <div className="p-4 rounded-xl bg-green-50 text-tropical-green text-sm flex justify-between items-center">
-                    <span>🎉 Great news! A table is available for your selected time.</span>
-                    <button type="button" className="font-bold underline">Confirm Booking</button>
-                  </div>
-                )}
-                {availabilityStatus === "unavailable" && (
-                  <div className="p-4 rounded-xl bg-red-50 text-red-700 text-sm">
-                    Sorry, we don't have enough capacity for that time. Please try a different time or date, or call us for special arrangements.
-                  </div>
-                )}
-
-                {/* Submit Button */}
+            {/* Time Slot Grid */}
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 mb-10">
+              {timeSlots.map((slot, idx) => (
                 <button
-                  type="submit"
-                  disabled={availabilityStatus === "checking"}
-                  className="w-full py-4 bg-tropical-green hover:bg-tropical-green-dark text-white rounded-xl text-lg font-semibold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
+                  key={idx}
+                  disabled={slot.status === "booked"}
+                  onClick={() => handleTimeSelect(slot.time)}
+                  className={`py-3 rounded-xl border text-sm font-semibold transition-all ${
+                    slot.status === "booked" 
+                      ? "bg-gray-50 border-gray-100 text-gray-400 cursor-not-allowed line-through decoration-gray-300" 
+                      : formData.time === slot.time
+                        ? "bg-tropical-green border-tropical-green text-white shadow-md transform scale-105"
+                        : "bg-white border-gray-200 text-tropical-wood-dark hover:border-tropical-green hover:text-tropical-green"
+                  }`}
                 >
-                  {availabilityStatus === "checking" ? "Checking..." : "Check Availability"}
+                  {slot.time}
                 </button>
-              </form>
+              ))}
             </div>
-          </div>
-        </motion.div>
+
+            {/* CTA Section */}
+            <div className="mt-auto bg-tropical-orange/5 rounded-2xl p-6 border border-tropical-orange/20 text-center space-y-4">
+              <div className="flex items-center justify-center gap-2 text-tropical-wood-dark font-medium">
+                <CheckCircle2 className="w-5 h-5 text-tropical-orange" />
+                <span>No credit card required. Pay at the restaurant.</span>
+              </div>
+              <button
+                onClick={handleWhatsAppBooking}
+                disabled={!formData.date || !formData.time}
+                className="w-full sm:w-auto px-10 py-4 bg-tropical-orange hover:bg-tropical-orange-dark text-white rounded-xl text-lg font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              >
+                Confirm Booking via WhatsApp
+              </button>
+              {(!formData.date || !formData.time) && (
+                <p className="text-sm text-tropical-orange-dark">Please select a date and time to continue.</p>
+              )}
+            </div>
+
+          </motion.div>
+        </div>
+
       </div>
     </div>
   );

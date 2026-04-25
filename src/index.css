@@ -11,6 +11,7 @@
   --color-tropical-wood: #78350f;
   --color-tropical-wood-dark: #451a03;
   --font-sans: 'Outfit', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
 }
 
 @layer utilities {

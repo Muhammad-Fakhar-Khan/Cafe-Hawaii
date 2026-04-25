@@ -93,7 +93,7 @@ export default function Menu() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] pt-8 pb-24">
+    <div className="min-h-screen bg-[#fafaf9] pt-24 pb-24">
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
         <motion.h1 
