@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bird, MapPin, Phone, Globe } from "lucide-react";
+import { MapPin, Phone, Globe } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -9,10 +9,10 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center">
-              <img 
-                src="/assets/images.jpg" 
-                alt="Cafe Hawaii Logo" 
-                className="h-16 w-auto object-contain rounded-full" 
+              <img
+                src="/assets/images.jpg"
+                alt="Cafe Hawaii Logo"
+                className="h-16 w-auto object-contain rounded-full"
               />
             </Link>
             <p className="text-gray-400">
